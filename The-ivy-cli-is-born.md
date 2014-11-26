@@ -6,4 +6,4 @@ And have the jars and all of it's dependencies downloaded so I could use them to
 
 The CLI is growing along with my annoyance for not being able to do simple things quickly with Ivy, but my plan for the CLI is to have clearly defined ways of accomplishing simple tasks, like publishing a snapshot to your local repo for development purposes.
 
-Check it out [here](thejayvm/ivy-cli)
+Check it out [here](http://github.com/thejayvm/ivy-cli)
