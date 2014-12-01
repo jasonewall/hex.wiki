@@ -1,1 +1,3 @@
 I chose Apache Ivy as my dependency manager for Hex, thinking it would be simpler than Maven. I have no idea if this is the case yet because for all I know Maven is even more complicated than Ivy. I'm starting this Wiki early on in the life of Hex because I'm struggling a lot with Ivy. When I google around trying to find solutions for the things I'm trying to do, I can see that I am not alone in this. Hopefully, as the project matures and dependency management becomes more and more complicated, I'll get a better grasp on how to structure Ivy projects and be able to communicate my new found knowledge in a way that is easy for other to understand.
+
+- [The ivy cli is born]
