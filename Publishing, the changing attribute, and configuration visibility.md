@@ -35,3 +35,11 @@ The following things are VERY IMPORTANT (if not required) when publishing your l
     Given the above section of an `ivy.xml` and the pattern `../out/artifacts/[artifact].[ext]` Ivy will upload the following to the `resolver`:
    - A file `../out/artifacts/hex_routing.jar`
    - Another file `../out/artifacts/routing_guide.html` IF the conf `with_docs` was passed into this call to publish.
+ - `revision` - If not provided Ivy will create a timestamped revision for you. If you're planning on overwriting frequently this can cause you to have several copies of a "working" version of your library pushed to your local. To avoid this I just provide an obvious revision like "working" or "snapshot" as the revision. I don't feel like this is optimal at this point, but I don't really know of a better way to deal with this right now.
+
+### The `changing` attribute
+
+Once I had figured out how to push my snapshot to `local`, I spent a lot of time spinning my wheels on getting my `cache` to update every time I tried to resolve the dependencies of a module. For some reason I thought there was a way to do that via a setting on the publishing command. In retrospect I realize that was totally upside-down. If you want a dependency refreshed every time you resolve dependencies for a module why not say so on the dependency itself?
+
+    <dependency org="hex" name="hex_routing" rev="latest.integration" changing="true"/>
+
