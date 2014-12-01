@@ -8,6 +8,8 @@ I also need a way for these modules that depend on each other to notice changes 
 
 ## The Solution(s)
 
+### Publishing
+
 I had the hardest time with publishing. So much so that it drove me to create the second command in the [ivy-cli](/thejayvm/ivy-cli). I needed a way to remember the voodoo incantation for publishing a working copy to my local Ivy store (`~/.ivy2/local`).
 
 > This might be a good time to mention that Ivy DOES NOT publish directly to your local cache. This drove me CRAZY
@@ -16,8 +18,20 @@ I had the hardest time with publishing. So much so that it drove me to create th
 >    - `~/.ivy2/cache` - A local copy of all dependencies Ivy has downloaded through out it's career on your 
 >      machine.
 >    - `~/.ivy2/local` - An Ivy repository of artifacts that you have published to the `"local"` _resolver_. As 
->      far as I can tell so far a **resolver** is a way of describing a repository that can host artifacts. Check
+>      far as I can tell a **resolver** is a way of describing a repository that can host artifacts. Check
 >      out the docs for more info.
 >
 > Ivy will first check your local repository when resolving dependencies described in an `ivy.xml` file. If it
 > finds them in local they will then be "downloaded" to the cache directory.
+
+The following things are VERY IMPORTANT (if not required) when publishing your library:
+ - `publishpattern` (CLI) or `artifactspattern` (Ant): This is the actual location of the physical files that are to be pushed up to the `resolver`. They seem to need to be described using the Ivy pattern elements. Like `[artifact]` and [`ext`]. e.g.: Currently I'm using IntelliJ IDEA to create the `.jar` files that I'm publishing. They are stored in a directory `../out/artifacts` (relative to any individual module path). So my `publishpattern` would be `../out/artifacts/[artifact].[ext]`. By default `artifact` is the value of the `module` attribute in your `ivy.xml` `<info>` element and `ext` is _"jar"_. Otherwise Ivy will apply this pattern for each `<artifact>` element found in the `<publications>` element that match the `confs` you have selected for the publish command. e.g.:
+
+         <publications>
+             <artifact name="hex_routing"/>
+             <artifact name="routing_guide" ext="html" conf="with_docs"/>
+         </publications>
+
+    Given the above section of an `ivy.xml` and the pattern `../out/artifacts/[artifact].[ext]` Ivy will upload the following to the `resolver`:
+   - A file `../out/artifacts/hex_routing.jar`
+   - Another file `../out/artifacts/routing_guide.html` IF the conf `with_docs` was passed into this call to publish.
