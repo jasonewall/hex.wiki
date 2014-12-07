@@ -1,4 +1,4 @@
-I had all three of these things click for me at the same time. I'm going to get into what each refers to in a bit here but first I want to go over what I was trying to accomplish.
+I had both of these things click for me at the same time. I'm going to get into what each refers to in a bit here but first I want to go over what I was trying to accomplish.
 
 ## The Goal
 
@@ -42,4 +42,5 @@ The following things are VERY IMPORTANT (if not required) when publishing your l
 Once I had figured out how to push my snapshot to `local`, I spent a lot of time spinning my wheels on getting my `cache` to update every time I tried to resolve the dependencies of a module. For some reason I thought there was a way to do that via a setting on the publishing command. In retrospect I realize that was totally upside-down. If you want a dependency refreshed every time you resolve dependencies for a module why not say so on the dependency itself?
 
     <dependency org="hex" name="hex_routing" rev="latest.integration" changing="true"/>
+
 
