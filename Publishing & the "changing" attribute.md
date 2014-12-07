@@ -43,4 +43,10 @@ Once I had figured out how to push my snapshot to `local`, I spent a lot of time
 
     <dependency org="hex" name="hex_routing" rev="latest.integration" changing="true"/>
 
+## finally { }
 
+In retrospect the hard part was figuring out how publishing worked. The `changing` attribute is easy to add once you have the right artifacts in your `local`. The short form of getting publishing to work is:
+
+1. Make sure your artifacts (jars) are where you think they are.
+2. Make sure your artifacts are named they way you think they are.
+3. Make sure your publish pattern points to where your physical artifacts are.
