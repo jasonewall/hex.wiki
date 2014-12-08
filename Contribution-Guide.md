@@ -28,5 +28,5 @@ Assuming you've already done everything above and that is working:
 
 1. `cd example_application`
 2. `ant ensure-config-files` - Does the same as above. You'll have to configure another `hex_repo.properties` file here in the `adapters` directory. (Sorry! Has to be that way.)
-3. `ant run` - Start the example application. Open your browser and navigate to [http://localhost:8080/]
+3. `ant run` - Start the example application. Open your browser and navigate to [[http://localhost:8080/]]
 
