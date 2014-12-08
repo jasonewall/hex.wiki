@@ -6,8 +6,8 @@ Of course there is:
 
 So while we're waiting for that to download let's go over some prerequisites.
 
-1. [Apache Ant](http://ant.apache.org/) - As a Java developer you probably already have this installed so this shouldn't be a big deal. If not make sure you install it and have the `ant` executable available in your `$PATH`
-2. A database (recommended [Postgres](http://www.postgresql.org/)) - Only one module (`hex_repo`) actually requires it but to run all tests you need it configured.
+ - [Apache Ant](http://ant.apache.org/) - As a Java developer you probably already have this installed so this shouldn't be a big deal. If not make sure you install it and have the `ant` executable available in your `$PATH`
+ - A database (recommended [Postgres](http://www.postgresql.org/)) - Only one module (`hex_repo`) actually requires it but to run all tests you need it configured.
 
 Now that the repo is finished downloading:
 
@@ -29,4 +29,16 @@ Assuming you've already done everything above and that is working:
 1. `cd example_application`
 2. `ant ensure-config-files` - Does the same as above. You'll have to configure another `hex_repo.properties` file here in the `adapters` directory. (Sorry! Has to be that way.)
 3. `ant run` - Start the example application. Open your browser and navigate to [[http://localhost:8080/]]
+4. Type `exit` to stop the hex server (or `Ctrl+C` if you must)
 
+## Contributing
+
+That normal contributing blurb
+
+1. Fork it ([[http://github.com/thejayvm/hex/fork]])
+2. Create your feature branch (git checkout -b my-new-feature)
+3. Commit your changes (git commit -am 'Add some feature')
+4. Push to the branch (git push origin my-new-feature)
+5. Create new Pull Request
+
+If you're looking for things to do check the issue list or @thejayvm for some inspiration.
