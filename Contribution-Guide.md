@@ -41,4 +41,6 @@ That normal contributing blurb
 4. Push to the branch (git push origin my-new-feature)
 5. Create new Pull Request
 
-If you're looking for things to do check the issue list or @thejayvm for some inspiration.
+If you're looking for things to do check the issues list, the [help wanted](https://github.com/thejayvm/hex/pulls?q=is%3Aopen+is%3Apr+label%3A%22help+wanted%22) list or @thejayvm for some inspiration.
+
+N.B.: The help wanted list contains PRs that I or a core team member have started to get ideas out there regarding the direction of a specific feature. If it's been tagged as such it's basically ready for someone to pick up and implement!
